@@ -7,7 +7,7 @@ import os
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
     page_title="HR Operations Analytics Platform",
-    page_icon="👥",
+    page_icon=":3",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -29,7 +29,7 @@ except Exception as e:
     st.stop()
 
 # --- SIDEBAR FILTERS ---
-st.sidebar.header("🔍 Executive Filters")
+st.sidebar.header("Executive Filters")
 
 # Department Filter
 departments = ["All"] + sorted(list(df_raw["Department"].unique()))
@@ -54,7 +54,7 @@ if selected_overtime != "All":
     df_filtered = df_filtered[df_filtered["OverTime"] == selected_overtime]
 
 # --- MAIN DASHBOARD HEADER ---
-st.title("👥 HR Operations & Workforce Analytics Platform")
+st.title("HR Operations & Workforce Analytics Platform")
 st.markdown("Interactive executive oversight dashboard tracking attrition, compensation, and employee retention indicators.")
 st.divider()
 
@@ -143,7 +143,7 @@ with row2_col2:
 st.divider()
 
 # --- DATA TABLE EXPANDER ---
-with st.expander("📄 View Filtered Underlying Workforce Data"):
+with st.expander("View Filtered Underlying Workforce Data"):
     st.dataframe(
         df_filtered[["EmployeeNumber", "Department", "JobRole", "Gender", "MonthlyIncome", "YearsAtCompany", "OverTime", "Attrition"]],
         use_container_width=True
